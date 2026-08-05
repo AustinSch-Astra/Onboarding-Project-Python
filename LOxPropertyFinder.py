@@ -20,8 +20,8 @@ def findSatTemperatureDensity(P):
 
 #Find Velocity from Mass Flow Rate, Density, Diameter
 def findLOxVelocity(massFlowRate,density,length):
-    V_dot=massFlowRate/density #Volumetric Flow Rate
-    velocity=V_dot/(math.pi * math.pow(length / 2,2))
+    volumeFlowRate = massFlowRate / density #Volumetric Flow Rate
+    velocity = volumeFlowRate / (math.pi * math.pow(length / 2,2))
     return velocity
 
 #Find Reynold's Number
