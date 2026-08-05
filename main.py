@@ -1,5 +1,18 @@
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#% main.py
+#%
+#% Author: Austin Scholten
+#% Contact me on Slack @ Hugo Filmer
+#%
+#% Description: This project is for the Fluids Onboarding Project and
+#% calculates the pressure drop of Liquid Oxygen through a tank exit, valve,
+#% and series of tubes and bends.
+#%
+#% You will need the Python CoolProp and Numpy libraries to run this
+#% script.
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 import numpy as np
-import matplotlib.pyplot as plt
 
 import LOxPropertyFinder
 import selector
