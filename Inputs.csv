@@ -1,0 +1,5 @@
+#Accessed by: main.py
+item,value,units
+m_dot,3*0.4535924,"Kg*s^(-1)"
+Pressure,40*6894.76,"Pa"
+preInjectorPressure,240*6894.76,"PSI"

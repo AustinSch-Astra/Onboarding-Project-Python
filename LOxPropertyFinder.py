@@ -1,0 +1,37 @@
+from CoolProp.CoolProp import PropsSI
+import math
+
+fluid = 'Oxygen' #duh
+
+#Find Temperature from Pressure
+def findLOxTemp(p):
+    satTemp = PropsSI('T','P',p,'Q',0,fluid)
+    return satTemp
+
+#Find Density from Temperature
+def findLOxDensity(t):
+    rho=PropsSI('D','T',t,'Q',0,fluid)
+    return rho
+
+def findSatTemperatureDensity(P):
+    temp = findLOxTemp(P)
+    density = findLOxDensity(temp)
+    return (temp, density)
+
+#Find Velocity from Mass Flow Rate, Density, Diameter
+def findLOxVelocity(massFlowRate,density,length):
+    V_dot=massFlowRate/density #Volumetric Flow Rate
+    velocity=V_dot/(math.pi * math.pow(length / 2,2))
+    return velocity
+
+#Find Reynold's Number
+def findReynolds(velocity,density,length,temperature):
+    viscosity=PropsSI('V','T',temperature,'Q',0,fluid) #compared this viscosity value to some I manually interpolated from a NASA fluids handling catalog and got a very very similar value
+    print(f"Viscosity of LOx at {temperature:.3f} Kelvin is {viscosity}")
+    Re=(density * velocity * length)/viscosity
+    return Re
+
+def findVelocityReynolds(massFlowRate,Density,diameter,Temperature):
+    velocity=findLOxVelocity(massFlowRate,Density,diameter)
+    reynolds=findReynolds(velocity,Density,diameter,Temperature)
+    return (velocity,reynolds)
