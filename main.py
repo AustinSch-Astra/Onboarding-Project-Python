@@ -8,11 +8,10 @@
 #% calculates the pressure drop of Liquid Oxygen through a tank exit, valve,
 #% and series of tubes and bends.
 #%
-#% You will need the Python CoolProp and Numpy libraries to run this
+#% You will need the Python CoolProp library to run this
 #% script.
 #%
 #%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-import numpy as np
 
 import LOxPropertyFinder
 import selector
