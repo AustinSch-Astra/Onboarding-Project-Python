@@ -1,4 +1,5 @@
 import LOxPropertyFinder as LOx
+import darcySolver
 import math
 
 #Returns the pressure drop across the valve
@@ -13,14 +14,20 @@ def getDrop_tankNeck(roundingRadius, diameter, density, velocity):
 
     #This equation is Eq. (9.3) from page 103 of Pipe Flow, or page 121 of the pdf
     roundingRatio = roundingRadius / diameter
-    K=0.57 - 1.07 * math.pow(roundingRatio,0.5) - 2.13 * roundingRatio + 8.24 * math.pow(roundingRatio,1.5) - 8.48 * math.pow(roundingRatio, 2) + 2.90 * math.pow(roundingRatio, 2.5)
+    K = 0.57 - 1.07 * math.pow(roundingRatio,0.5) - 2.13 * roundingRatio + 8.24 * math.pow(roundingRatio,1.5) - 8.48 * math.pow(roundingRatio, 2) + 2.90 * math.pow(roundingRatio, 2.5)
 
     #This loss coefficient can then be used to find the pressure drop
     dP_tankNeck = K * 0.5 * density * math.pow(velocity, 2)
     return dP_tankNeck
 
 #Find Pressure Drop through straight pipes
-def getDrop_straightPipes(totalPipeLength, diameter, surfaceRoughness, density, velocity):
-    darcyFrictionFactor = math.pow(1/2 * math.log10(3.7 * (diameter / surfaceRoughness)), 2)
-    dP_Straight_Pipes = (totalPipeLength/diameter)*(0.5*density*math.pow(velocity,2))
+def getDrop_straightPipes(totalPipeLength, diameter, surfaceRoughness, density, velocity, Reynolds):
+
+    darcyFrictionFactor = darcySolver
+
+    F = darcySolver.findDarcyFrictionFactor(surfaceRoughness, diameter, Reynolds)
+
+    K = F * totalPipeLength / diameter
+
+    dP_Straight_Pipes = 0.5 * K * density * math.pow(velocity, 2)
     return dP_Straight_Pipes
