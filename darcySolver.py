@@ -44,8 +44,7 @@ def findDarcyFrictionFactor(surfaceRoughness, pipeDiameter, reynolds):
         #print(f"Results failed to converge within {maxIterations} iterations :/")
 
     F = math.pow(1/h,2)
-
-    print(f"Darcy Friction Factor: {F} ({i} iterations)")
+    
     return F
 
 #test = findDarcyFrictionFactor(0.00005*units.in_to_m, 0.008, 1370148.704)

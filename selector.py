@@ -1,8 +1,8 @@
 def findBestTube(pressure,velocity):
-    outerDiameter = 0.5 * 0.0254 #Inches * conversion to meters
-    wallThickness = 0.083 * 0.0254 #Inches * conversion to meters
+    outerDiameter = 1 * 0.0254 #Inches * conversion to meters
+    wallThickness = 0.188 * 0.0254 #Inches * conversion to meters
     innerDiameter = outerDiameter-2*wallThickness
-    bendRadius = 1.5 * 0.0254 #Inches * conversion to meters
+    bendRadius = 4 * 0.0254 #Inches * conversion to meters
     return (outerDiameter,innerDiameter,wallThickness,bendRadius)
 
 def findBestValve(pressure,temperature):

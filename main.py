@@ -51,9 +51,21 @@ print(f"Reynold's Number for Liquid Oxygen in {innerDiameter:.3f} m wide pipe is
 print("")
 print("========== PRESSURE DROP CALCULATIONS ==========")
 print("")
+
 dP_Valve = pressureCalculator.getDrop_Valve(massFlowRate, Density, Kv)
 print(f"Valve: {dP_Valve:.3f} pascals")
+
 dP_tankNeck = pressureCalculator.getDrop_tankNeck(entranceRoundingRadius, innerDiameter, Density, Velocity)
 print(f"Tank Neck: {dP_tankNeck:.3f} pascals")
+
 dP_straightPipes = pressureCalculator.getDrop_straightPipes(totalStraightPipeLength, innerDiameter, surfaceRoughness, Density, Velocity, Reynolds)
 print(f"Straight Pipes: {dP_straightPipes:.3f} pascals")
+
+dP_pipeBend = pressureCalculator.getDrop_pipeBend(90, bendRadius, innerDiameter, surfaceRoughness, Density, Velocity, Reynolds)
+print(f"Pipe Bend: {dP_pipeBend:.3f} pascals")
+
+dP_Total = dP_Valve + dP_tankNeck + dP_straightPipes + dP_pipeBend
+print("")
+print(f"Total pressure loss: {dP_Total:.3f} pascals")
+flightPressure = storagePressure + dP_Total
+print(f"Tank Pressure Required to Run Engine: {flightPressure:.3f} pascals")

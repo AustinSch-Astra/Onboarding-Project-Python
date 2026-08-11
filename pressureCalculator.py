@@ -23,11 +23,31 @@ def getDrop_tankNeck(roundingRadius, diameter, density, velocity):
 #Find Pressure Drop through straight pipes
 def getDrop_straightPipes(totalPipeLength, diameter, surfaceRoughness, density, velocity, Reynolds):
 
-    darcyFrictionFactor = darcySolver
-
     F = darcySolver.findDarcyFrictionFactor(surfaceRoughness, diameter, Reynolds)
 
     K = F * totalPipeLength / diameter
 
     dP_Straight_Pipes = 0.5 * K * density * math.pow(velocity, 2)
     return dP_Straight_Pipes
+
+def getDrop_pipeBend(angle, bendRadius, diameter, surfaceRoughness, density, velocity, Reynolds):
+    #Equation 15.2 from Pipe Flow pdf page 196, split into terms 1, 2, 3, and 4 for easier interpretation
+    F = darcySolver.findDarcyFrictionFactor(surfaceRoughness, diameter, Reynolds)
+    
+    ratio=bendRadius/diameter
+
+    angleRad = math.radians(angle)
+
+    K_term1 = F * angleRad * ratio
+
+    K_term2 = (0.1 + 2.4 * F) * math.sin(angleRad / 2)
+
+    K_term3 = (6.6 * F * (math.sqrt(math.sin(angleRad / 2)) + math.sin(angleRad / 2))) / (math.pow(ratio, (4 / math.pi) * angleRad))
+
+    K_term4 = 0.08 * (1 - math.pow(diameter / 36, 0.25))
+
+    K = K_term1 + K_term2 + K_term3 + K_term4
+
+    dP_pipeBend = 0.5 * K * density * math.pow(velocity, 2)
+
+    return dP_pipeBend
