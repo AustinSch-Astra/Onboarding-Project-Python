@@ -3,3 +3,4 @@ lbm_to_kg = 0.4535924
 in_to_m = 0.0254
 ft_to_m = 12*in_to_m
 microm_to_m = 10e-6
+mm_to_m = 0.001

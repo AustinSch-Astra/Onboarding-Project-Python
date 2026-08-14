@@ -16,16 +16,27 @@
 import LOxPropertyFinder
 import selector
 import pressureCalculator
+import tankSizer
+
 import units as u
 
 #Read Inputs.csv
 #For now, variables are defined here
+
+#Runtime Conditions
 storagePressure = 40 * u.psi_to_pascals #Pa
 runningPressure = 240 * u.psi_to_pascals #Pa
 massFlowRate = 3 * u.lbm_to_kg #kg/s
+runtime = 13
+
+#Plumbing and Practical Considerations
+marginFuelOfTotal = 0.07
+marginUllageOfTotal = 0.1
+tankInnerDiameter = 6 * u.in_to_m - 3.6 * u.mm_to_m
 entranceRoundingRadius = 0.24 * u.in_to_m #m
 totalStraightPipeLength = 12 * u.ft_to_m #m
 surfaceRoughness = 0.3 * u.microm_to_m #m
+pressureReliefFactor = 1.5
 
 print("========== FLOW CHARACTERISTICS ==========")
 print("")
@@ -69,3 +80,25 @@ print("")
 print(f"Total pressure loss: {dP_Total:.3f} pascals")
 flightPressure = storagePressure + dP_Total
 print(f"Tank Pressure Required to Run Engine: {flightPressure:.3f} pascals")
+
+#Size LOx Tank
+print("")
+print("========== LOX TANK PARAMETERS ==========")
+print("")
+tank_cylinder_height, total_Tank_Volume, used_LOx_Volume, extra_LOx_Volume, ullage_LOx_Volume = tankSizer.sizeLOxTank(massFlowRate * runtime, Density, marginFuelOfTotal, marginUllageOfTotal, tankInnerDiameter / 2)
+
+print(f"Tank is a capsule with a cylinder height of {tank_cylinder_height:.3f} meters, diameter of {tankInnerDiameter:.3f} meters, and volume of {total_Tank_Volume:.3f} cubic meters")
+print(f"Needed LOx Volume: {used_LOx_Volume:.3f} m^3")
+print(f"Total LOx Volume with margin: {(used_LOx_Volume + extra_LOx_Volume):.3f} m^3")
+print(f"Total Ullage Volume: {ullage_LOx_Volume:.3f} m^3")
+
+#Size Helium System
+print("")
+print("========== PRESSURIZATION SYSTEM ==========")
+print("")
+
+heliumMass, heliumMassFlowRate = tankSizer.sizeHeTank(flightPressure, total_Tank_Volume, Temperature, massFlowRate)
+print(f"Required mass of helium to displace LOx: {heliumMass:.3f} kg")
+print(f"Required mass flow rate of helium {heliumMassFlowRate:.3f} kg/s")
+
+#Size Relief Valve
