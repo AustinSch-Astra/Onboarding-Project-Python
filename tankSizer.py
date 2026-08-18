@@ -22,4 +22,4 @@ def sizeHeTank(pressure, volume, temperature, loxMassFlowRate):
     #Find Equivalent mass flow rate of helium to replace LOx
     heliumMassFlowRate = loxVolumeFlowRate * density
 
-    return heliumMass, heliumMassFlowRate
+    return heliumMass, heliumMassFlowRate, density

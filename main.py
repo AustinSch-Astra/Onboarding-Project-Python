@@ -8,10 +8,13 @@
 #% calculates the pressure drop of Liquid Oxygen through a tank exit, valve,
 #% and series of tubes and bends.
 #%
-#% You will need the Python CoolProp library to run this
+#% You will need the Python CoolProp and Numpy libraries to run this
 #% script.
 #%
 #%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+import numpy as np
+import matplotlib.pyplot as plt
 
 import LOxPropertyFinder
 import selector
@@ -21,22 +24,33 @@ import tankSizer
 import units as u
 
 #Read Inputs.csv
-#For now, variables are defined here
+inputs = np.genfromtxt('Inputs.csv', skip_header=1, delimiter=',', dtype=None)
+print(inputs)
+
+def getInputVariable(variableName):
+    nameCol = tuple(map(lambda x: x[0], inputs))
+    varRow = tuple.index(nameCol, variableName)
+    value = inputs[varRow][1]
+    return(value)
+
+test = getInputVariable('massFlowRate')
+print(test)
 
 #Runtime Conditions
-storagePressure = 40 * u.psi_to_pascals #Pa
-runningPressure = 240 * u.psi_to_pascals #Pa
-massFlowRate = 3 * u.lbm_to_kg #kg/s
-runtime = 13
+ambientPressure = getInputVariable('ambientPressure') #Pa
+storagePressure = getInputVariable('storagePressure') * u.psi_to_pascals #Pa
+runningPressure = getInputVariable('runningPressure') * u.psi_to_pascals #Pa
+massFlowRate = getInputVariable('massFlowRate') * u.lbm_to_kg #kg/s
+runtime = getInputVariable('runtime')
 
 #Plumbing and Practical Considerations
-marginFuelOfTotal = 0.07
-marginUllageOfTotal = 0.1
-tankInnerDiameter = 6 * u.in_to_m - 3.6 * u.mm_to_m
-entranceRoundingRadius = 0.24 * u.in_to_m #m
-totalStraightPipeLength = 12 * u.ft_to_m #m
-surfaceRoughness = 0.3 * u.microm_to_m #m
-pressureReliefFactor = 1.5
+marginFuelOfTotal = getInputVariable('marginFuelOfTotal')
+marginUllageOfTotal = getInputVariable('marginUllageOfTotal')
+tankInnerDiameter = getInputVariable('tankSchedule') * u.in_to_m - getInputVariable('tankDiameterSubtractor') * u.mm_to_m
+entranceRoundingRadius = getInputVariable('entranceRoundingRadius') * u.in_to_m #m
+totalStraightPipeLength = getInputVariable('totalStraightPipeLength') * u.ft_to_m #m
+surfaceRoughness = getInputVariable('surfaceRoughness') * u.microm_to_m #m
+pressureReliefFactor = getInputVariable('pressureReliefFactor')
 
 print("========== FLOW CHARACTERISTICS ==========")
 print("")
@@ -97,8 +111,15 @@ print("")
 print("========== PRESSURIZATION SYSTEM ==========")
 print("")
 
-heliumMass, heliumMassFlowRate = tankSizer.sizeHeTank(flightPressure, total_Tank_Volume, Temperature, massFlowRate)
+heliumMass, heliumMassFlowRate, heliumDensity = tankSizer.sizeHeTank(flightPressure, total_Tank_Volume, Temperature, massFlowRate)
 print(f"Required mass of helium to displace LOx: {heliumMass:.3f} kg")
 print(f"Required mass flow rate of helium {heliumMassFlowRate:.3f} kg/s")
 
 #Size Relief Valve
+maxPressure = flightPressure * pressureReliefFactor
+print(f"Maximum allowable helium pressure is {maxPressure:.3f}")
+
+heliumStdDensity = LOxPropertyFinder.PropsSI('D','T',Temperature,'P',ambientPressure,'Helium')
+
+KvHe,CvHe = pressureCalculator.getMinKvReliefValve(heliumMassFlowRate, heliumStdDensity, heliumDensity, maxPressure, ambientPressure)
+print(f"To vent this pressure, the relief valve must have a Kv of {KvHe:.4f} m^3/hr or a Cv of {CvHe:.4f} ft^3/min")

@@ -1,6 +1,7 @@
 import LOxPropertyFinder as LOx
 import darcySolver
 import math
+import units as u
 
 #Returns the pressure drop across the valve
 def getDrop_Valve(massFlowRate, density, Kv):
@@ -51,3 +52,14 @@ def getDrop_pipeBend(angle, bendRadius, diameter, surfaceRoughness, density, vel
     dP_pipeBend = 0.5 * K * density * math.pow(velocity, 2)
 
     return dP_pipeBend
+
+def getMinKvReliefValve(massFlowRate, stdDensity, density, pressure, ambientPressure):
+    #SI Kv Calculation
+    Q = (massFlowRate / stdDensity) * 60 #Kg per second to Cubic meters per minute
+    SG = density / 1000
+    dP = (pressure - ambientPressure) * u.pascals_to_bar #Pressure minus 1 atmosphere expressed in bar
+    Kv = Q * math.sqrt(SG/dP) * 60 #Cubic meters per hour
+
+    #Imperial Cv Calculation
+    Cv = Kv * u.m3_to_ft3 / 60 #Cubic feet per minute
+    return Kv,Cv
