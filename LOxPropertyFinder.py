@@ -28,7 +28,6 @@ def findLOxVelocity(massFlowRate, density, length):
 #Find Reynold's Number
 def findReynolds(velocity, density, length, temperature):
     viscosity = PropsSI('V','T',temperature,'Q',0,fluid) #compared this viscosity value to value I manually interpolated from a NASA fluids handling catalog and they were very close
-    print(f"Viscosity of LOx at {temperature:.3f} Kelvin is {viscosity}")
     Re = (density * velocity * length) / viscosity
     return Re
 

@@ -25,16 +25,13 @@ import units as u
 
 #Read Inputs.csv
 inputs = np.genfromtxt('Inputs.csv', skip_header=1, delimiter=',', dtype=None)
-print(inputs)
 
+#Take in variable name, return value from Inputs.csv
 def getInputVariable(variableName):
     nameCol = tuple(map(lambda x: x[0], inputs))
     varRow = tuple.index(nameCol, variableName)
     value = inputs[varRow][1]
     return(value)
-
-test = getInputVariable('massFlowRate')
-print(test)
 
 #Runtime Conditions
 ambientPressure = getInputVariable('ambientPressure') #Pa
@@ -51,6 +48,10 @@ entranceRoundingRadius = getInputVariable('entranceRoundingRadius') * u.in_to_m 
 totalStraightPipeLength = getInputVariable('totalStraightPipeLength') * u.ft_to_m #m
 surfaceRoughness = getInputVariable('surfaceRoughness') * u.microm_to_m #m
 pressureReliefFactor = getInputVariable('pressureReliefFactor')
+tubeSafetyFactor = getInputVariable('tubeSafetyFactor')
+maxVelocity = getInputVariable('maxVelocity') * u.ft_to_m #m
+minReynolds = getInputVariable('minReynolds')
+maxReynolds = getInputVariable('maxReynolds')
 
 print("========== FLOW CHARACTERISTICS ==========")
 print("")
@@ -63,7 +64,7 @@ print(f"Saturation Storage Temperature for LOX at {storagePressure:.3f} Pascals 
 print(f"Density of Liquid Oxygen at {Temperature:.3f} Kelvin is {Density:.3f} Kg/m^3")
 
 #Select and retrieve data for best tube stock and valve
-outerDiameter,innerDiameter,wallThickness,bendRadius = selector.findBestTube(runningPressure, 30.48)
+outerDiameter,innerDiameter,wallThickness,bendRadius = selector.findBestTube(runningPressure,  maxVelocity, minReynolds, maxReynolds, tubeSafetyFactor, massFlowRate, Density, Temperature)
 Kv,Cv = selector.findBestValve(runningPressure,Temperature)
 
 #Retrieve Velocity and Reynold's number from LOxPropertyFinder
@@ -92,7 +93,7 @@ print(f"Pipe Bend: {dP_pipeBend:.3f} pascals")
 dP_Total = dP_Valve + dP_tankNeck + dP_straightPipes + dP_pipeBend
 print("")
 print(f"Total pressure loss: {dP_Total:.3f} pascals")
-flightPressure = storagePressure + dP_Total
+flightPressure = runningPressure + dP_Total
 print(f"Tank Pressure Required to Run Engine: {flightPressure:.3f} pascals")
 
 #Size LOx Tank

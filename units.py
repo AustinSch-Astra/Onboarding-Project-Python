@@ -1,4 +1,5 @@
 psi_to_pascals = 6894.76
+pascals_to_psi = 1 / psi_to_pascals
 pascals_to_bar = 0.00001
 lbm_to_kg = 0.4535924
 in_to_m = 0.0254
