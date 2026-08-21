@@ -23,6 +23,12 @@ import tankSizer
 
 import units as u
 
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#%
+#% Input Processing
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 #Read Inputs.csv
 inputs = np.genfromtxt('Inputs.csv', skip_header=1, delimiter=',', dtype=None)
 
@@ -53,6 +59,12 @@ maxVelocity = getInputVariable('maxVelocity') * u.ft_to_m #m
 minReynolds = getInputVariable('minReynolds')
 maxReynolds = getInputVariable('maxReynolds')
 
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#%
+#% Find Flow Characteristics using LOxPropertyFinder
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 print("========== FLOW CHARACTERISTICS ==========")
 print("")
 
@@ -73,7 +85,12 @@ Velocity, Reynolds = LOxPropertyFinder.findVelocityReynolds(massFlowRate,Density
 print(f"Velocity of Liquid Oxygen in lines {Velocity:.3f} m/s")
 print(f"Reynold's Number for Liquid Oxygen in {innerDiameter:.3f} m wide pipe is {Reynolds:.3f}")
 
-#Calculate Pressure Drop
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#%
+#% Find total pressure drop using pressureCalculator
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 print("")
 print("========== PRESSURE DROP CALCULATIONS ==========")
 print("")
@@ -96,7 +113,12 @@ print(f"Total pressure loss: {dP_Total:.3f} pascals")
 flightPressure = runningPressure + dP_Total
 print(f"Tank Pressure Required to Run Engine: {flightPressure:.3f} pascals")
 
-#Size LOx Tank
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#%
+#% Size LOx Tank
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 print("")
 print("========== LOX TANK PARAMETERS ==========")
 print("")
@@ -107,7 +129,12 @@ print(f"Needed LOx Volume: {used_LOx_Volume:.3f} m^3")
 print(f"Total LOx Volume with margin: {(used_LOx_Volume + extra_LOx_Volume):.3f} m^3")
 print(f"Total Ullage Volume: {ullage_LOx_Volume:.3f} m^3")
 
-#Size Helium System
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#%
+#% Size Helium System
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 print("")
 print("========== PRESSURIZATION SYSTEM ==========")
 print("")

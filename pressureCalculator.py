@@ -1,3 +1,12 @@
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#%
+#% pressureCalculator.py
+#%
+#% this script contains functions to calculate each pressure drop in the
+#% system as well as the Cv value for the helium pressure relief valve
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 import LOxPropertyFinder as LOx
 import darcySolver
 import math

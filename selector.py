@@ -1,8 +1,23 @@
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#%
+#% selector.py
+#%
+#% this script selects the optimal tube stock and valve from csv files
+#% named 'tubes.csv' and 'valves.csv'
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 import numpy as np
 import units as u
 import statistics
 
 import LOxPropertyFinder
+
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#%
+#% Tube Stock Selector
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 #Calls search function to narrow tube stock options based on pressure rating, flow speed, reynolds number, and size, before settling on a final option
 def findBestTube(minPressure, maxVelocity, minReynolds, maxReynolds, tubeSafetyFactor, massFlowRate, Density, Temperature):
@@ -88,6 +103,12 @@ def returnMidsizeTube(finalOKTubes):
     midDiameter = statistics.median_high(pipeSizeColumn)
     midSizeIndex = tuple.index(tuple(pipeSizeColumn), midDiameter)
     return finalOKTubes[midSizeIndex, :]
+
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#%
+#% Valve Selector
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 def findBestValve(pressure,temperature):

@@ -1,10 +1,31 @@
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#%
+#% darcySolver.py
+#%
+#% this script uses an iterative method to solve for the
+#% Darcy Friction Factor
+#%
+#% It uses the Colebrook - White equation and assigns a variable, h, to
+#% the 1/sqrt(f) term
+#%
+#% Then, it finds how unequal each side of the equation is at each guess
+#% and uses the slope of the equation to take a tiny step in the right
+#% direction until it converges within a tolerance of the correct
+#% value for h, which is 1/sqrt(f)
+#%
+#% matplotlib is included but not necessary because it's fun to visualize
+#% there's a line commented out at the bottom to run as a standalone script
+#% and graph the convergence process
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 import math
 import units
 import matplotlib.pyplot as plt
 
 initial_guess = 0.02
 tolerance = 0.001
-correctiveness = 0.005 #Multiplier to prevent from overshooting target value
+correctiveness = 0.005 #Multiplier to prevent from overshooting target value on correction step
 maxIterations = 500
 
 iterationNumbers = list(range(maxIterations))

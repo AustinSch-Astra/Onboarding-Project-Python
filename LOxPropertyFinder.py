@@ -1,3 +1,12 @@
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#%
+#% LOxPropertyFinder.py
+#%
+#% this script uses CoolProp and textbook methods to find all the
+#% parameters of LOx flow when called upon.
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 from CoolProp.CoolProp import PropsSI
 import math
 
