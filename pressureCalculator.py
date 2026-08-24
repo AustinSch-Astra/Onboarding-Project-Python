@@ -12,6 +12,12 @@ import darcySolver
 import math
 import units as u
 
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#%
+#% Pressure Drops Across Elements
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 #Returns the pressure drop across the valve
 def getDrop_Valve(massFlowRate, density, Kv):
     volumeFlowRate = (massFlowRate / density) * 3600 #CONVERSION FROM m^3/s TO m^3/hr BECAUSE KV IS m^3/hr!!!
@@ -40,6 +46,7 @@ def getDrop_straightPipes(totalPipeLength, diameter, surfaceRoughness, density, 
     dP_Straight_Pipes = 0.5 * K * density * math.pow(velocity, 2)
     return dP_Straight_Pipes
 
+#Find Pressure Drop through pipe bend
 def getDrop_pipeBend(angle, bendRadius, diameter, surfaceRoughness, density, velocity, Reynolds):
     #Equation 15.2 from Pipe Flow pdf page 196, split into terms 1, 2, 3, and 4 for easier interpretation
     F = darcySolver.findDarcyFrictionFactor(surfaceRoughness, diameter, Reynolds)
@@ -61,6 +68,12 @@ def getDrop_pipeBend(angle, bendRadius, diameter, surfaceRoughness, density, vel
     dP_pipeBend = 0.5 * K * density * math.pow(velocity, 2)
 
     return dP_pipeBend
+
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+#%
+#% Helium Relief Valve
+#%
+#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 def getMinKvReliefValve(massFlowRate, stdDensity, density, pressure, ambientPressure):
     #SI Kv Calculation
