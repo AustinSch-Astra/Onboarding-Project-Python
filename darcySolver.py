@@ -79,8 +79,8 @@ def findDarcyFrictionFactor(surfaceRoughness, pipeDiameter, reynolds):
     
     return F
 
-#test = findDarcyFrictionFactor(0.00005*units.in_to_m, 0.008, 1370148.704)
-#print(f"Darcy Friction Factor is {test:.3f}")
+test = findDarcyFrictionFactor(0.00005*units.in_to_m, 0.008, 1370148.704)
+print(f"Darcy Friction Factor is {test:.3f}")
 
-#plt.plot(iterationNumbers, hches)
-#plt.show()
+plt.plot(iterationNumbers, hches)
+plt.show()
