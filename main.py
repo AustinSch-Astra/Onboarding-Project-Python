@@ -15,6 +15,7 @@
 
 import numpy as np
 import matplotlib.pyplot as plt
+import os
 
 import LOxPropertyFinder
 import selector
@@ -29,7 +30,9 @@ import units as u
 #%
 #%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-#Read Inputs.csv
+#Specify file directory in case script is run from a higher directory, read Inputs.csv
+containingPath = os.path.dirname(__file__)
+os.chdir(containingPath)
 inputs = np.genfromtxt('Inputs.csv', skip_header=1, delimiter=',', dtype=None)
 
 #Take in variable name, return value from Inputs.csv
